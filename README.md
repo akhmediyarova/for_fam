@@ -1,3 +1,5 @@
+> The app interface and sample film descriptions are in Russian. To add a film, edit `movies.json` (keep each `id` unchanged).
+
 # Mom's Cinema 🍿
 A free, mobile-first installable website for one special movie viewer. No Flask, server, subscriptions or user accounts required.
 

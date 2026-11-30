@@ -1,31 +1,31 @@
 [
   {
     "id": "pride-prejudice-2005",
-    "title": "Pride & Prejudice",
+    "title": "Гордость и предубеждение",
     "year": 2005,
     "type": "Movie",
-    "genre": "Romance · Drama",
-    "description": "Elizabeth Bennet and Mr. Darcy discover that first impressions don't tell the whole story.",
+    "genre": "Мелодрама · Драма",
+    "description": "Элизабет Беннет и мистер Дарси понимают, что первое впечатление бывает обманчивым.",
     "poster": "",
     "watchUrl": ""
   },
   {
     "id": "little-women-2019",
-    "title": "Little Women",
+    "title": "Маленькие женщины",
     "year": 2019,
     "type": "Movie",
-    "genre": "Drama · Family",
-    "description": "Four sisters pursue their own dreams and discover what matters most.",
+    "genre": "Драма · Семейный",
+    "description": "Четыре сестры следуют за своими мечтами и узнают, что действительно важно в жизни.",
     "poster": "",
     "watchUrl": ""
   },
   {
     "id": "the-holiday-2006",
-    "title": "The Holiday",
+    "title": "Отпуск по обмену",
     "year": 2006,
     "type": "Movie",
-    "genre": "Romance · Comedy",
-    "description": "Two women exchange homes for the holidays and find unexpected new beginnings.",
+    "genre": "Мелодрама · Комедия",
+    "description": "Две женщины меняются домами на время отпуска и неожиданно находят новую любовь.",
     "poster": "",
     "watchUrl": ""
   }
