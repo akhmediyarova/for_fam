@@ -1,0 +1,86 @@
+@media(min-width:680px) {
+  .modal {
+    align-items:center
+  }
+
+  .dialog {
+    border-radius:20px;
+    padding:38px
+  }
+
+  .movie-grid {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:30px 20px
+  }
+
+}
+
+@media(max-width:480px) {
+  .shell {
+    padding:0 17px
+  }
+
+  header .eyebrow {
+    margin-top:55px
+  }
+
+  .intro {
+    margin-bottom:35px
+  }
+
+  .search {
+    max-width:none
+  }
+
+  .controls {
+    display:block
+  }
+
+  .tabs {
+    margin-bottom:12px;
+    justify-content:space-between
+  }
+
+  .tab {
+    padding:11px 10px;
+    font-size:12px
+  }
+
+  .movie-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:23px 13px
+  }
+
+  .dialog {
+    padding:27px 18px
+  }
+
+  .detail-top {
+    gap:13px
+  }
+
+  .detail-poster {
+    flex-basis:35%
+  }
+
+  .detail-description {
+    font-size:12px
+  }
+
+  .actions>a,.actions>button {
+    flex:1 1 auto;
+    text-align:center
+  }
+
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .poster {
+    transition:transform .18s
+  }
+
+  .poster-button:hover .poster {
+    transform:translateY(-3px)
+  }
+
+}

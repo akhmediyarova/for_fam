@@ -1,23 +1,371 @@
 'use strict';
-const STORAGE_KEY='moms-cinema-status-v1';
-const grid=document.querySelector('#movie-grid');
-const search=document.querySelector('#search');
-const modal=document.querySelector('#modal');
-let movies=[];let tab='all';let activeMovie=null;
-let state={};
-try{state=JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch{state={}}
-const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch{alert('Не удалось сохранить изменения. Проверь свободное место на устройстве.')}};
-const status=id=>state[id]||{watchlist:false,watched:false};
-const safeUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
-const node=(tag,cl,text)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;return e};
-function poster(movie){const box=node('div','poster'+(status(movie.id).watched?' watched':''));const url=safeUrl(movie.poster);if(url){const img=node('img');img.src=url;img.alt='Постер: '+movie.title;img.loading='lazy';img.onerror=()=>{img.remove();box.prepend(fallback(movie))};box.append(img)}else box.append(fallback(movie));if(status(movie.id).watched)box.append(node('span','watched-mark','✓ Просмотрено'));return box}
-function fallback(movie){const f=node('div','fallback');f.append(node('small','', 'МАМИНО КИНО'));f.append(node('b','',movie.title));f.append(node('small','',String(movie.year||'')));return f}
-function render(){document.querySelector('#all-count').textContent=movies.length;document.querySelector('#watchlist-count').textContent=movies.filter(m=>status(m.id).watchlist&&!status(m.id).watched).length;document.querySelector('#watched-count').textContent=movies.filter(m=>status(m.id).watched).length;document.querySelector('#section-label').textContent=({all:'ПОДОБРАНО ДЛЯ ТЕБЯ',watchlist:'ХОЧУ ПОСМОТРЕТЬ',watched:'ПРОСМОТРЕННОЕ'})[tab];for(const b of document.querySelectorAll('.tab')){const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))}grid.replaceChildren();const query=search.value.trim().toLocaleLowerCase();const visible=movies.filter(m=>(tab==='all'||(tab==='watchlist'&&status(m.id).watchlist&&!status(m.id).watched)||(tab==='watched'&&status(m.id).watched))&&(m.title+' '+m.genre).toLocaleLowerCase().includes(query));document.querySelector('#empty').hidden=visible.length>0;for(const m of visible){const card=node('article','movie-card'),btn=node('button','poster-button');btn.type='button';btn.setAttribute('aria-label','Открыть: '+m.title);btn.append(poster(m));btn.addEventListener('click',()=>openMovie(m));card.append(btn,node('p','movie-name',m.title),node('span','movie-meta',`${m.year||''} · ${({Movie:'Фильм',Series:'Сериал',TV:'Сериал'})[m.type]||m.type||'Фильм'}`));grid.append(card)}}
-function openMovie(movie){activeMovie=movie;document.querySelector('#detail-title').textContent=movie.title;document.querySelector('#detail-type').textContent=({Movie:'Фильм',Series:'Сериал',TV:'Сериал'})[movie.type]||movie.type||'Фильм';document.querySelector('#detail-meta').textContent=[movie.year,movie.genre].filter(Boolean).join(' · ');document.querySelector('#detail-description').textContent=movie.description||'Этот фильм выбран специально для тебя.';document.querySelector('#detail-poster').replaceChildren(poster(movie));const link=document.querySelector('#watch-link');const href=safeUrl(movie.watchUrl);link.classList.toggle('disabled',!href);link.textContent=href?'▶ Смотреть ↗':'Ссылка скоро появится';if(href){link.href=href;link.removeAttribute('aria-disabled')}else{link.removeAttribute('href');link.setAttribute('aria-disabled','true')}refreshButtons();modal.hidden=false;document.body.style.overflow='hidden';document.querySelector('#close').focus()}
-function refreshButtons(){if(!activeMovie)return;const s=status(activeMovie.id);document.querySelector('#watchlist-btn').textContent=s.watchlist&&!s.watched?'♥ Убрать из списка':'♡ Хочу посмотреть';document.querySelector('#watched-btn').textContent=s.watched?'↶ Не просмотрено':'✓ Уже смотрела'}
-function closeMovie(){modal.hidden=true;document.body.style.overflow='';activeMovie=null}
-document.querySelector('#watchlist-btn').addEventListener('click',()=>{if(!activeMovie)return;const s=status(activeMovie.id);state[activeMovie.id]={...s,watchlist:!(s.watchlist&&!s.watched),watched:false};save();render();openMovie(activeMovie)});
-document.querySelector('#watched-btn').addEventListener('click',()=>{if(!activeMovie)return;const s=status(activeMovie.id);state[activeMovie.id]={...s,watched:!s.watched,watchlist:s.watched?s.watchlist:false};save();render();openMovie(activeMovie)});
-document.querySelector('#close').addEventListener('click',closeMovie);modal.querySelector('.backdrop').addEventListener('click',closeMovie);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeMovie()});for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>{tab=b.dataset.tab;render()});search.addEventListener('input',render);
-async function init(){try{const response=await fetch('movies.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load movies.json');const data=await response.json();if(!Array.isArray(data))throw new Error('movies.json must contain an array');movies=data.filter(m=>m&&typeof m.id==='string'&&typeof m.title==='string');render()}catch(err){document.querySelector('#empty').textContent='Не удалось загрузить фильмы. Открой сайт через локальный сервер или опубликованную ссылку.';document.querySelector('#empty').hidden=false;console.error(err)}}
-init();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(console.warn);
+
+const STORAGE_KEY = 'moms-cinema-status-v1';
+
+const grid = document.querySelector('#movie-grid');
+const search = document.querySelector('#search');
+const modal = document.querySelector('#modal');
+
+let movies = [];
+let tab = 'all';
+let activeMovie = null;
+let state = {};
+
+
+try {
+  state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch {
+  state = {};
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    alert('Не удалось сохранить изменения. Проверь свободное место на устройстве.');
+  }
+}
+
+function status(id) {
+  return state[id] || { watchlist: false, watched: false };
+}
+
+function safeEmbed(value) {
+  try {
+    const url = new URL(value);
+    const allowedHosts = [
+      'kodikplayer.com',
+      'www.youtube-nocookie.com',
+      'www.youtube.com'
+    ];
+
+    return url.protocol === 'https:' && allowedHosts.includes(url.hostname)
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+
+function safeUrl(value) {
+  if (!value || typeof value !== 'string') {
+    return '';
+  }
+
+  try {
+    const url = new URL(value, window.location.href);
+
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      return url.href;
+    }
+
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function fallback(movie) {
+  const element = node('div', 'fallback');
+  element.append(node('small', '', 'MOM’S CINEMA'));
+  element.append(node('b', '', movie.title));
+  element.append(node('small', '', String(movie.year || '')));
+  return element;
+}
+
+function poster(movie) {
+  const watched = status(movie.id).watched;
+  const box = node('div', 'poster' + (watched ? ' watched' : ''));
+  const url = safeUrl(movie.poster);
+
+  if (url) {
+    const img = node('img');
+    img.src = url;
+    img.alt = 'Постер: ' + movie.title;
+    img.loading = 'lazy';
+    img.onerror = () => {
+      img.remove();
+      box.prepend(fallback(movie));
+    };
+    box.append(img);
+  } else {
+    box.append(fallback(movie));
+  }
+
+  if (watched) {
+    box.append(node('span', 'watched-mark', '✓ Просмотрено'));
+  }
+
+  return box;
+}
+
+
+function movieType(movie) {
+  const types = {
+    Movie: 'Фильм',
+    Series: 'Сериал',
+    TV: 'Сериал',
+    Drama: 'Дорама',
+    'Фильм': 'Фильм',
+    'Сериал': 'Сериал',
+    'Дорама': 'Дорама'
+  };
+
+  return types[movie.type] || 'Фильм';
+}
+
+
+function render() {
+  document.querySelector('#all-count').textContent = movies.length;
+
+  document.querySelector('#watchlist-count').textContent = movies.filter(
+    movie => status(movie.id).watchlist && !status(movie.id).watched
+  ).length;
+
+  document.querySelector('#watched-count').textContent = movies.filter(
+    movie => status(movie.id).watched
+  ).length;
+
+  const sectionLabels = {
+    all: 'ПОДОБРАНО ДЛЯ ТЕБЯ',
+    watchlist: 'ХОЧУ ПОСМОТРЕТЬ',
+    watched: 'ПРОСМОТРЕННОЕ'
+  };
+
+  document.querySelector('#section-label').textContent = sectionLabels[tab];
+
+  for (const button of document.querySelectorAll('.tab')) {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+  }
+
+  grid.replaceChildren();
+
+  const query = search.value.trim().toLocaleLowerCase();
+
+  const visible = movies.filter(movie => {
+    const saved = status(movie.id);
+
+    const matchesTab = tab === 'all'
+      || (tab === 'watchlist' && saved.watchlist && !saved.watched)
+      || (tab === 'watched' && saved.watched);
+
+    const matchesSearch = (movie.title + ' ' + movie.genre)
+      .toLocaleLowerCase()
+      .includes(query);
+
+    return matchesTab && matchesSearch;
+  });
+
+  document.querySelector('#empty').hidden = visible.length > 0;
+
+  for (const movie of visible) {
+    const card = node('article', 'movie-card');
+    const button = node('button', 'poster-button');
+
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Открыть: ' + movie.title);
+
+    button.append(poster(movie));
+    button.addEventListener('click', () => openMovie(movie));
+
+    card.append(
+      button,
+      node('p', 'movie-name', movie.title),
+      node('span', 'movie-meta', `${movie.year || ''} · ${movieType(movie)}`)
+    );
+
+    grid.append(card);
+  }
+}
+
+function openMovie(movie) {
+  activeMovie = movie;
+
+  document.querySelector('#detail-title').textContent = movie.title;
+  document.querySelector('#detail-type').textContent = movieType(movie);
+
+  document.querySelector('#detail-meta').textContent = [movie.year, movie.genre]
+    .filter(Boolean)
+    .join(' · ');
+
+  document.querySelector('#detail-description').textContent =
+    movie.description || 'Этот фильм выбран специально для тебя.';
+
+  document.querySelector('#detail-poster').replaceChildren(poster(movie));
+
+  const link = document.querySelector('#watch-link');
+  const embed = safeEmbed(movie.playerUrl);
+  const href = safeUrl(movie.watchUrl) || embed;
+
+  document.querySelector('#play-btn').hidden = !embed;
+  document.querySelector('#player-area').hidden = true;
+  document.querySelector('#player-frame').replaceChildren();
+
+  link.classList.toggle('disabled', !href);
+
+  link.textContent = href
+    ? (embed ? '↗ Открыть на сайте' : '▶ Смотреть ↗')
+    : 'Ссылка скоро появится';
+
+  document.querySelector('#detail-note').textContent = embed
+    ? 'Нажми «Смотреть здесь», чтобы открыть видеоплеер.'
+    : 'Кнопка «Смотреть» откроет сайт с этим фильмом.';
+
+  if (href) {
+    link.href = href;
+    link.removeAttribute('aria-disabled');
+  } else {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+  }
+
+  refreshButtons();
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.querySelector('#close').focus();
+}
+
+function refreshButtons() {
+  if (!activeMovie) return;
+
+  const saved = status(activeMovie.id);
+
+  document.querySelector('#watchlist-btn').textContent =
+    saved.watchlist && !saved.watched
+      ? '♥ Убрать из списка'
+      : '♡ Хочу посмотреть';
+
+  document.querySelector('#watched-btn').textContent = saved.watched
+    ? '↶ Не просмотрено'
+    : '✓ Уже смотрела';
+}
+
+function closeMovie() {
+  document.querySelector('#player-frame').replaceChildren();
+  document.querySelector('#player-area').hidden = true;
+
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  activeMovie = null;
+}
+
+document.querySelector('#play-btn').addEventListener('click', () => {
+  if (!activeMovie) return;
+
+  const url = safeEmbed(activeMovie.playerUrl);
+  if (!url) return;
+
+  const frame = document.createElement('iframe');
+
+  frame.src = url;
+  frame.title = 'Видеоплеер: ' + activeMovie.title;
+  frame.allow = 'autoplay; fullscreen; picture-in-picture';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.loading = 'eager';
+
+  document.querySelector('#player-frame').replaceChildren(frame);
+
+  const area = document.querySelector('#player-area');
+  area.hidden = false;
+  area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.querySelector('#watchlist-btn').addEventListener('click', () => {
+  if (!activeMovie) return;
+
+  const saved = status(activeMovie.id);
+
+  state[activeMovie.id] = {
+    ...saved,
+    watchlist: !(saved.watchlist && !saved.watched),
+    watched: false
+  };
+
+  save();
+  render();
+  openMovie(activeMovie);
+});
+
+document.querySelector('#watched-btn').addEventListener('click', () => {
+  if (!activeMovie) return;
+
+  const saved = status(activeMovie.id);
+
+  state[activeMovie.id] = {
+    ...saved,
+    watched: !saved.watched,
+    watchlist: saved.watched ? saved.watchlist : false
+  };
+
+  save();
+  render();
+  openMovie(activeMovie);
+});
+
+document.querySelector('#close').addEventListener('click', closeMovie);
+
+modal.querySelector('.backdrop').addEventListener('click', closeMovie);
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !modal.hidden) {
+    closeMovie();
+  }
+});
+
+for (const button of document.querySelectorAll('.tab')) {
+  button.addEventListener('click', () => {
+    tab = button.dataset.tab;
+    render();
+  });
+}
+
+search.addEventListener('input', render);
+
+async function init() {
+  try {
+    const response = await fetch('movies.json', { cache: 'no-store' });
+
+    if (!response.ok) {
+      throw new Error('Could not load movies.json');
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error('movies.json must contain an array');
+    }
+
+    movies = data.filter(movie =>
+      movie &&
+      typeof movie.id === 'string' &&
+      typeof movie.title === 'string'
+    );
+
+    render();
+  } catch (error) {
+    document.querySelector('#empty').textContent =
+      'Не удалось загрузить фильмы. Открой сайт через локальный сервер или опубликованную ссылку.';
+
+    document.querySelector('#empty').hidden = false;
+    console.error(error);
+  }
+}
+
+init();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(console.warn);
+}
