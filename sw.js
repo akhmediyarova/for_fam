@@ -1,14 +1,26 @@
-const CACHE = 'moms-cinema-v4';
+const CACHE = 'family-cinema-v7';
 
 const ASSETS = [
   './',
   'index.html',
+
+  // Styles
+  'css/main.css',
   'css/base.css',
   'css/home.css',
   'css/modal.css',
   'css/responsive.css',
   'css/player.css',
-  'app.js',
+  'css/profiles.css',
+
+  // JavaScript modules
+  'js/main.js',
+  'js/storage.js',
+  'js/movies.js',
+  'js/details.js',
+  'js/profiles.js',
+
+  // Data and icons
   'movies.json',
   'manifest.webmanifest',
   'icons/icon-192.png'

@@ -1,86 +1,116 @@
 :root {
-  color-scheme:dark;
-  --bg:#101713;
-  --panel:#18231d;
-  --edge:#314339;
-  --cream:#f1eee3;
-  --muted:#a7afa6;
-  --green:#a7cf99
+  color-scheme: dark;
+
+  --bg: #101713;
+  --panel: #18231d;
+  --edge: #314339;
+  --cream: #f1eee3;
+  --muted: #a7afa6;
+  --green: #a7cf99;
 }
 
+
 * {
-  box-sizing:border-box
+  box-sizing: border-box;
 }
 
 html {
-  background:var(--bg)
+  background: var(--bg);
 }
 
 body {
-  margin:0;
-  background:radial-gradient(circle at 80% 0%,#263a29 0,transparent 35%),var(--bg);
-  color:var(--cream);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 80% 0%,
+      #263a29 0,
+      transparent 35%
+    ),
+    var(--bg);
+
+  color: var(--cream);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
+
+
 
 .shell {
-  max-width:1100px;
-  margin:auto;
-  padding:0 23px
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 23px;
 }
 
+
+
 .brand {
-  padding-top:33px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:12px;
-  letter-spacing:3px
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 33px;
+
+  font-size: 12px;
+  letter-spacing: 3px;
 }
 
 .brand strong {
-  color:var(--green)
+  color: var(--green);
 }
 
 .brand-mark {
-  border:1px solid var(--green);
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--green);
-  font-size:20px
+  display: grid;
+  place-items: center;
+
+  width: 31px;
+  height: 31px;
+
+  border: 1px solid var(--green);
+  border-radius: 50%;
+
+  color: var(--green);
+  font-size: 20px;
 }
 
-.eyebrow,.section-label {
-  color:var(--green);
-  font-weight:650;
-  letter-spacing:2.4px;
-  font-size:10px
+
+.eyebrow,
+.section-label {
+  color: var(--green);
+
+  font-weight: 650;
+  letter-spacing: 2.4px;
+  font-size: 10px;
 }
 
 header .eyebrow {
-  margin-top:73px
+  margin-top: 73px;
 }
 
 h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(40px,7.5vw,76px);
-  font-weight:400;
-  line-height:1.12;
-  letter-spacing:-2px;
-  margin:12px 0
+  margin: 12px 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7.5vw, 76px);
+  font-weight: 400;
+
+  line-height: 1.12;
+  letter-spacing: -2px;
 }
 
 h1 em {
-  color:#bed8b2;
-  font-weight:400
+  color: #bed8b2;
+  font-weight: 400;
 }
 
 .intro {
-  color:var(--muted);
-  margin:20px 0 47px;
-  font-size:14px
+  margin: 20px 0 47px;
+
+  color: var(--muted);
+  font-size: 14px;
 }

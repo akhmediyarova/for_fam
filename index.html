@@ -18,18 +18,48 @@
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/profiles.css">
 
-
-  <title>Mom's Cinema</title>
+  <title>Madina's Cinema</title>
 </head>
 
 <body>
+<div id="profile-screen" class="profile-screen" hidden>
+  <div class="profile-content">
+    <p class="profile-brand">FAMILY CINEMA</p>
+
+    <h1>Кто сегодня смотрит?</h1>
+    <p class="profile-subtitle">Выбери свой профиль ♡</p>
+
+    <div class="profile-options">
+      <button class="profile-card" data-profile="mom">
+        <span class="profile-avatar mom-avatar">М</span>
+        <span>Мама </span>
+      </button>
+
+      <button class="profile-card" data-profile="dad">
+        <span class="profile-avatar dad-avatar">П</span>
+        <span>Папа </span>
+      </button>
+    </div>
+
+    <p class="profile-footer">
+      Сделано с любовью ♡
+    </p>
+  </div>
+</div>
+
   <div class="shell">
 
     <header>
       <div class="brand">
+      <button id="switch-profile" class="switch-profile">
+      <span id="current-profile">Мама ♡</span>
+      <span>⇄</span>
+     </button>
+
         <span class="brand-mark">✦</span>
-        <span>MOM'S <strong>CINEMA</strong></span>
+        <span>Madina's <strong>CINEMA</strong></span>
       </div>
 
       <p class="eyebrow">ТВОЙ МАЛЕНЬКИЙ КИНОТЕАТР</p>
@@ -39,7 +69,7 @@
         <em>посмотреть сегодня?</em>
       </h1>
 
-      <p class="intro">Подобрано с любовью Мадиной♡</p>
+      <p class="intro">Подобрано Мадиной♡</p>
 
     </header>
 
@@ -195,6 +225,7 @@
     </section>
   </div>
 
-  <script defer src="app.js"></script>
+<script type="module" src="js/main.js"></script>
+
 </body>
 </html>

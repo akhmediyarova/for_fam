@@ -1,6 +1,13 @@
 'use strict';
 
-const STORAGE_KEY = 'moms-cinema-status-v1';
+const STORAGE_KEY = 'family-cinema-status-v2';
+const PROFILE_KEY = 'family-cinema-profile';
+
+let activeProfile = localStorage.getItem(PROFILE_KEY);
+
+if (!['mom', 'dad'].includes(activeProfile)) {
+  activeProfile = null;
+}
 
 const grid = document.querySelector('#movie-grid');
 const search = document.querySelector('#search');
@@ -9,7 +16,31 @@ const modal = document.querySelector('#modal');
 let movies = [];
 let tab = 'all';
 let activeMovie = null;
-let state = {};
+
+let state = {
+  mom: {},
+  dad: {}
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+  if (saved && typeof saved === 'object') {
+    state.mom = saved.mom || {};
+    state.dad = saved.dad || {};
+  } else {
+
+    const old = JSON.parse(
+      localStorage.getItem('moms-cinema-status-v1')
+    );
+
+    if (old && typeof old === 'object') {
+      state.mom = old;
+    }
+  }
+} catch (error) {
+  console.error('Could not load saved history:', error);
+}
 
 
 try {
@@ -27,7 +58,10 @@ function save() {
 }
 
 function status(id) {
-  return state[id] || { watchlist: false, watched: false };
+  return state[activeProfile]?.[id] || {
+    watchlist: false,
+    watched: false
+  };
 }
 
 function safeEmbed(value) {
@@ -125,14 +159,24 @@ function movieType(movie) {
 
 
 function render() {
-  document.querySelector('#all-count').textContent = movies.length;
+const profileMovies = movies.filter(movie => {
+  if (!Array.isArray(movie.profiles)) {
+    return activeProfile === 'mom';
+  }
 
-  document.querySelector('#watchlist-count').textContent = movies.filter(
-    movie => status(movie.id).watchlist && !status(movie.id).watched
+  return movie.profiles.includes(activeProfile);
+});
+document.querySelector('#all-count').textContent =
+  profileMovies.length;
+
+document.querySelector('#watchlist-count').textContent =
+  profileMovies.filter(movie =>
+    status(movie.id).watchlist && !status(movie.id).watched
   ).length;
 
-  document.querySelector('#watched-count').textContent = movies.filter(
-    movie => status(movie.id).watched
+document.querySelector('#watched-count').textContent =
+  profileMovies.filter(movie =>
+    status(movie.id).watched
   ).length;
 
   const sectionLabels = {
@@ -153,7 +197,7 @@ function render() {
 
   const query = search.value.trim().toLocaleLowerCase();
 
-  const visible = movies.filter(movie => {
+  const visible = profileMovies.filter(movie => {
     const saved = status(movie.id);
 
     const matchesTab = tab === 'all'
@@ -288,7 +332,7 @@ document.querySelector('#watchlist-btn').addEventListener('click', () => {
 
   const saved = status(activeMovie.id);
 
-  state[activeMovie.id] = {
+  state[activeProfile][activeMovie.id] = {
     ...saved,
     watchlist: !(saved.watchlist && !saved.watched),
     watched: false
@@ -304,7 +348,7 @@ document.querySelector('#watched-btn').addEventListener('click', () => {
 
   const saved = status(activeMovie.id);
 
-  state[activeMovie.id] = {
+  state[activeProfile][activeMovie.id] = {
     ...saved,
     watched: !saved.watched,
     watchlist: saved.watched ? saved.watchlist : false
@@ -363,6 +407,61 @@ async function init() {
     console.error(error);
   }
 }
+
+const profileScreen = document.querySelector('#profile-screen');
+const switchProfile = document.querySelector('#switch-profile');
+
+function updateProfileUI() {
+  if (!activeProfile) {
+    profileScreen.hidden = false;
+    return;
+  }
+
+  profileScreen.hidden = true;
+
+  const isMom = activeProfile === 'mom';
+
+  document.querySelector('#current-profile').textContent =
+    isMom ? 'Мама ♡' : 'Папа ★';
+
+  document.querySelector('.intro').textContent = isMom
+    ? 'Подобрано с любовью твоей доченькой ♡'
+    : 'Подобрано с любовью твоей дочкой ♡';
+
+  render();
+}
+
+function selectProfile(profile) {
+  if (!['mom', 'dad'].includes(profile)) return;
+
+  activeProfile = profile;
+  localStorage.setItem(PROFILE_KEY, profile);
+
+  if (!modal.hidden) {
+    closeMovie();
+  }
+
+  tab = 'all';
+  search.value = '';
+
+  updateProfileUI();
+}
+
+document.querySelectorAll('[data-profile]').forEach(button => {
+  button.addEventListener('click', () => {
+    selectProfile(button.dataset.profile);
+  });
+});
+
+switchProfile.addEventListener('click', () => {
+  if (!modal.hidden) {
+    closeMovie();
+  }
+
+  profileScreen.hidden = false;
+});
+
+updateProfileUI();
 
 init();
 

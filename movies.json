@@ -8,7 +8,9 @@
     "description": "Элизабет Беннет и мистер Дарси понимают, что первое впечатление бывает обманчивым.",
     "poster": "posters/pride-prejudice.jpeg",
     "watchUrl": "https://kinogo.org/31817-gordost-i-predubezhdenie.html", 
-    "playerUrl": ""
+    "playerUrl": "",
+    "profiles": ["mom"]
+
   },
   {
     "id": "DOCTOR-X-2026",
@@ -19,7 +21,8 @@
     "description": "Талантливый хирург Кье Су Чжон устраивается в университетскую больницу Гусо, где её выдающиеся способности вызывают восхищение коллег. Столкнувшись с несправедливостью и коррупцией в медицинской системе, она бросает вызов устоявшимся порядкам, пытаясь сохранить свои принципы.",
     "poster": "posters/DOCTOR-X.jpg",
     "watchUrl": "https://35.doramalive.co/6838-doktor-iks-2026-dorama-smotret-online-besplatno-26.html",
-    "playerUrl": "https://kodikplayer.com/serial/79289/74d1787d284418f67f22e8f1ae644b97/720p"
+    "playerUrl": "https://kodikplayer.com/serial/79289/74d1787d284418f67f22e8f1ae644b97/720p",
+    "profiles": ["mom", "dad"]
   },
   {
     "id": "Scarlet-hearts-thai-2026",
@@ -30,7 +33,9 @@
     "description": "После потери работы и предательства любимого Бун загадочным образом переносится в прошлое, оказавшись в теле принцессы Фонг Нуан. В мире дворцовых интриг, борьбы за престол и запретной любви ей предстоит привыкнуть к новой жизни и изменить судьбу древнего королевства.",
     "poster": "posters/Scarlet-hearts-thai.jpg",
     "watchUrl": "https://35.doramalive.co/6920-alye-serdca-2026-dorama-smotret-online-besplatno.html",
-    "playerUrl": "https://kodikplayer.com/serial/79505/6d96204d84acbf9532782468114cba99/720p"
+    "playerUrl": "https://kodikplayer.com/serial/79505/6d96204d84acbf9532782468114cba99/720p",
+    "profiles": ["mom", "dad"]
+
   },
   {
     "id": "Taming-the-husband-2026",
@@ -41,7 +46,9 @@
     "description": "На фоне политических интриг вокруг речных перевозок дочь мясника Цзинь Бао Чжу выходит замуж за несправедливо обвинённого и потерявшего способность ходить Се Яня. Несмотря на первоначальную неприязнь, они постепенно сближаются, вместе преодолевают испытания и помогают друг другу обрести новую жизнь.",
     "poster": "posters/Taming-the-husband.jpg",
     "watchUrl": "https://35.doramalive.co/6953-ukroschenie-muzha-2026-dorama-smotret-online-besplatno-1.html",
-    "playerUrl": "https://kodikplayer.com/serial/79784/50b803da0d40fe41686787e2e152a42e/720p"
+    "playerUrl": "https://kodikplayer.com/serial/79784/50b803da0d40fe41686787e2e152a42e/720p", 
+    "profiles": ["mom", "dad"]
+
   },
   {
     "id": "Fated-hearts-2025",
@@ -52,7 +59,9 @@
     "description": "После ожесточённой битвы лучница Фу И Сяо теряет память и неожиданно встречает своего заклятого врага, принца Фэн Суй Гэ. Вынужденные объединиться ради выживания и раскрытия опасного заговора, они постепенно влюбляются друг в друга, несмотря на прошлую вражду и предательства.",
     "poster": "posters/Fated-hearts.jpg",
     "watchUrl": "https://35.doramalive.co/6101-sudbonosnye-serdca-2025-dorama-smotret-online-besplatno-hd-7.html",
-    "playerUrl": "https://kodikplayer.com/serial/73543/48d238287b2854ba46727d2c4a028052/720p"
+    "playerUrl": "https://kodikplayer.com/serial/73543/48d238287b2854ba46727d2c4a028052/720p", 
+    "profiles": ["mom", "dad"]
+
   },
   {
     "id": "The-remarried-empress-2026",
@@ -63,7 +72,9 @@
     "description": "После предательства императора Совиешу, который решает развестись с ней ради своей фаворитки, императрица Навье неожиданно просит разрешения выйти замуж за принца Западного королевства Хейнри. Оставив прошлое позади, она начинает новую жизнь, полную любви, дворцовых интриг и борьбы за собственное счастье.",
     "poster": "posters/The-remarried-empress.jpg",
     "watchUrl": "https://35.doramalive.co/6919-vtoroj-brak-imperatricy-2026-dorama-smotret-online-besplatno-25/player",
-    "playerUrl": "https://kodikplayer.com/serial/79492/b2514d9de071350f5670a70a44a8b29b/720p"
+    "playerUrl": "https://kodikplayer.com/serial/79492/b2514d9de071350f5670a70a44a8b29b/720p", 
+    "profiles": ["mom", "dad"]
+
   },
   {
     "id": "-2026",
@@ -74,7 +85,9 @@
     "description": "",
     "poster": "posters/.jpg",
     "watchUrl": "",
-    "playerUrl": ""
+    "playerUrl": "",
+    "profiles": []
+
   },
   {
     "id": "-2026",
