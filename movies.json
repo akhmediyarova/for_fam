@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pride-prejudice-2005",
+    "title": "Pride & Prejudice",
+    "year": 2005,
+    "type": "Movie",
+    "genre": "Romance · Drama",
+    "description": "Elizabeth Bennet and Mr. Darcy discover that first impressions don't tell the whole story.",
+    "poster": "",
+    "watchUrl": ""
+  },
+  {
+    "id": "little-women-2019",
+    "title": "Little Women",
+    "year": 2019,
+    "type": "Movie",
+    "genre": "Drama · Family",
+    "description": "Four sisters pursue their own dreams and discover what matters most.",
+    "poster": "",
+    "watchUrl": ""
+  },
+  {
+    "id": "the-holiday-2006",
+    "title": "The Holiday",
+    "year": 2006,
+    "type": "Movie",
+    "genre": "Romance · Comedy",
+    "description": "Two women exchange homes for the holidays and find unexpected new beginnings.",
+    "poster": "",
+    "watchUrl": ""
+  }
+]
