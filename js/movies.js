@@ -2,6 +2,7 @@ import { getProfile, getStatus } from './storage.js';
 
 let movies = [];
 let currentTab = 'all';
+let currentType = 'all';
 let onMovieOpen = () => {};
 
 const grid = document.querySelector('#movie-grid');
@@ -28,9 +29,12 @@ export function movieType(movie) {
     Series: 'Сериал',
     TV: 'Сериал',
     Drama: 'Дорама',
+    MiniDrama: 'Мини-дорама',
+
     'Фильм': 'Фильм',
     'Сериал': 'Сериал',
-    'Дорама': 'Дорама'
+    'Дорама': 'Дорама',
+    'Мини-дорама': 'Мини-дорама'
   };
 
   return types[movie.type] || 'Фильм';
@@ -175,8 +179,16 @@ export function renderMovies() {
       .filter(Boolean)
       .join(' ')
       .toLocaleLowerCase();
+  
+const matchesType =
+  currentType === 'all' ||
+  movieType(movie) === currentType;
 
-    return matchesTab && searchable.includes(query);
+return (
+  matchesTab &&
+  matchesType &&
+  searchable.includes(query)
+);
   });
 
   grid.replaceChildren();
@@ -215,11 +227,23 @@ export function renderMovies() {
 }
 
 
+
 export function resetMoviesView() {
   currentTab = 'all';
+  currentType = 'all';
+
   search.value = '';
+
+  document.querySelectorAll('.type-filter').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.type === 'all'
+    );
+  });
+
   renderMovies();
 }
+
 
 export function setupMovies(openMovie) {
   onMovieOpen = openMovie;
@@ -232,6 +256,21 @@ export function setupMovies(openMovie) {
   });
 
   search.addEventListener('input', renderMovies);
+document.querySelectorAll('.type-filter').forEach(button => {
+  button.addEventListener('click', () => {
+    currentType = button.dataset.type;
+
+    document.querySelectorAll('.type-filter').forEach(filter => {
+      filter.classList.toggle(
+        'active',
+        filter.dataset.type === currentType
+      );
+    });
+
+    renderMovies();
+  });
+});
+
 }
 
 export async function loadMovies() {

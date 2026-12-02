@@ -17,20 +17,37 @@ let onStatusChange = () => {};
 
 
 function safeEmbed(value) {
+  if (!value || typeof value !== 'string') {
+    return '';
+  }
+
   try {
-    const url = new URL(value);
+    const url = new URL(value.trim());
 
     const allowedHosts = [
       'kodikplayer.com',
       'www.youtube.com',
-      'www.youtube-nocookie.com'
+      'www.youtube-nocookie.com',
+      'vk.com',
+      'www.vk.com',
+      'vk.ru',
+      'www.vk.ru',
+      'vkvideo.ru',
+      'www.vkvideo.ru'
     ];
 
-    return (
+    if (
       url.protocol === 'https:' &&
       allowedHosts.includes(url.hostname)
-    ) ? url.href : '';
-  } catch {
+    ) {
+      return url.href;
+    }
+
+    console.warn('Player URL rejected:', url.hostname);
+    return '';
+
+  } catch (error) {
+    console.error('Invalid player URL:', value);
     return '';
   }
 }
@@ -72,6 +89,9 @@ export function openMovie(movie) {
 
   
   const embedUrl = safeEmbed(movie.playerUrl);
+  console.log('Original URL:', movie.playerUrl);
+  console.log('Validated URL:', embedUrl);
+  console.log('Movie:', movie.title);
   const playButton = document.querySelector('#play-btn');
 
   playButton.hidden = !embedUrl;
@@ -141,7 +161,7 @@ function playMovie() {
   iframe.src = url;
   iframe.title = 'Видеоплеер: ' + activeMovie.title;
 
-  iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock';
   iframe.allowFullscreen = true;
   iframe.loading = 'eager';
 

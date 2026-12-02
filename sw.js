@@ -1,4 +1,4 @@
-const CACHE = 'family-cinema-v7';
+const CACHE = 'family-cinema-v8';
 
 const ASSETS = [
   './',
@@ -12,6 +12,7 @@ const ASSETS = [
   'css/responsive.css',
   'css/player.css',
   'css/profiles.css',
+  'css/filters.css',
 
   // JavaScript modules
   'js/main.js',
