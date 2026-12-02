@@ -23,18 +23,20 @@ function safeEmbed(value) {
 
   try {
     const url = new URL(value.trim());
-
-    const allowedHosts = [
-      'kodikplayer.com',
-      'www.youtube.com',
-      'www.youtube-nocookie.com',
-      'vk.com',
-      'www.vk.com',
-      'vk.ru',
-      'www.vk.ru',
-      'vkvideo.ru',
-      'www.vkvideo.ru'
-    ];
+    
+const allowedHosts = [
+  'kodikplayer.com',
+  'www.youtube.com',
+  'www.youtube-nocookie.com',
+  'vk.com',
+  'www.vk.com',
+  'vk.ru',
+  'www.vk.ru',
+  'vkvideo.ru',
+  'www.vkvideo.ru',
+  'ok.ru',
+  'www.ok.ru'
+];
 
     if (
       url.protocol === 'https:' &&
