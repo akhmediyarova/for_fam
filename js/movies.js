@@ -288,11 +288,12 @@ export async function loadMovies() {
     throw new Error('movies.json must contain an array');
   }
 
-  movies = data.filter(movie =>
-    movie &&
-    typeof movie.id === 'string' &&
-    typeof movie.title === 'string'
-  );
+movies = data.filter(movie =>
+  movie &&
+  typeof movie.id === 'string' &&
+  typeof movie.title === 'string'
+).reverse();
+
 
   renderMovies();
 }
